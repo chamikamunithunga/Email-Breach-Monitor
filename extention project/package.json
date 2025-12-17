@@ -1,0 +1,22 @@
+{
+  "name": "email-breach-monitor",
+  "version": "1.0.0",
+  "description": "Browser extension to monitor email addresses for data breaches",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Build process can be added here if using bundler'",
+    "test": "echo 'Tests can be added here'"
+  },
+  "keywords": [
+    "browser-extension",
+    "email",
+    "security",
+    "breach",
+    "privacy"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
+

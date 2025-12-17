@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Breach Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Breach Monitor</h1>
+      <p class="subtitle">Protect your emails</p>
+    </header>
+
+    <div class="status-indicator">
+      <div class="radar-container">
+        <div class="radar">
+          <div class="radar-sweep"></div>
+          <div class="radar-center"></div>
+          <div class="radar-line radar-line-1"></div>
+          <div class="radar-line radar-line-2"></div>
+          <div class="radar-line radar-line-3"></div>
+        </div>
+      </div>
+      <span id="statusText">Monitoring active</span>
+    </div>
+
+    <section class="add-email-section">
+      <h2>Add Email Address</h2>
+      <form id="emailForm">
+        <input 
+          type="email" 
+          id="emailInput" 
+          placeholder="your.email@example.com" 
+          required
+        >
+        <button type="submit" id="addEmailBtn">Add Email</button>
+      </form>
+    </section>
+
+    <section class="emails-section">
+      <h2>Monitored Emails</h2>
+      <div id="emailsList" class="emails-list">
+        <p class="empty-state">No emails added yet</p>
+      </div>
+    </section>
+
+    <section class="recent-breaches" id="recentBreachesSection" style="display: none;">
+      <h2>Recent Breaches</h2>
+      <div id="breachesList" class="breaches-list"></div>
+    </section>
+
+    <footer>
+      <a href="#" id="settingsLink">Settings</a>
+      <a href="#" id="viewAllLink">View All Breaches</a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
+

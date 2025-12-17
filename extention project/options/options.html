@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Breach Monitor - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div class="radar-container">
+          <div class="radar">
+            <div class="radar-sweep"></div>
+            <div class="radar-center"></div>
+            <div class="radar-line radar-line-1"></div>
+            <div class="radar-line radar-line-2"></div>
+            <div class="radar-line radar-line-3"></div>
+          </div>
+        </div>
+        <div class="header-text">
+          <h1>Email Breach Monitor</h1>
+          <p class="subtitle">Settings & Configuration</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="settings-section">
+        <h2>Notification Settings</h2>
+        
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="notificationsEnabled">
+            <span>Enable browser notifications</span>
+          </label>
+          <p class="setting-description">Receive notifications when breaches are detected</p>
+        </div>
+
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="emailAlertsEnabled">
+            <span>Enable email alerts</span>
+          </label>
+          <p class="setting-description">Receive email notifications (requires backend configuration)</p>
+        </div>
+
+        <div class="setting-item">
+          <label for="checkInterval">Check interval (minutes):</label>
+          <input type="number" id="checkInterval" min="15" max="1440" value="60">
+          <p class="setting-description">How often to check for new breaches</p>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>API Configuration</h2>
+        
+        <div class="setting-item">
+          <label for="hibpApiKey">Have I Been Pwned API Key (optional):</label>
+          <input type="password" id="hibpApiKey" placeholder="Enter API key for higher rate limits">
+          <p class="setting-description">
+            Get your free API key from 
+            <a href="https://haveibeenpwned.com/API/Key" target="_blank">haveibeenpwned.com</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Email Management</h2>
+        <div id="emailsList" class="emails-list"></div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Breach History</h2>
+        <div id="breachesList" class="breaches-list"></div>
+      </section>
+
+      <section class="actions">
+        <button id="saveBtn" class="btn-primary">Save Settings</button>
+        <button id="clearDataBtn" class="btn-danger">Clear All Data</button>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
+

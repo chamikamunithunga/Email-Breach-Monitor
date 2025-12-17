@@ -1,0 +1,389 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  min-height: 500px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #000000;
+  color: #00ff41;
+  overflow-x: hidden;
+}
+
+.container {
+  background: #0a0a0a;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #00ff41;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+header {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #00ff41;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #00ff41;
+  box-shadow: 0 4px 10px rgba(0, 255, 65, 0.2);
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+}
+
+header h1 {
+  font-size: 24px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #00ff88;
+  opacity: 0.9;
+  text-shadow: 0 0 5px rgba(0, 255, 136, 0.6);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  background: #0f0f0f;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+/* Radar Animation */
+.radar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #00ff41;
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.1) 0%, transparent 70%);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 65, 0.5),
+    inset 0 0 20px rgba(0, 255, 65, 0.1);
+  overflow: hidden;
+}
+
+.radar-sweep {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  transform-origin: 0 100%;
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    rgba(0, 255, 65, 0.3) 50%,
+    rgba(0, 255, 65, 0.6) 100%
+  );
+  animation: radarSweep 3s linear infinite;
+  border-radius: 0 0 0 50px;
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #00ff41;
+  box-shadow: 0 0 8px #00ff41, 0 0 16px #00ff41;
+  z-index: 2;
+}
+
+.radar-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  width: 1px;
+  height: 25px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 255, 65, 0.8) 0%,
+    rgba(0, 255, 65, 0.4) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 3px rgba(0, 255, 65, 0.6);
+}
+
+.radar-line-1 {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.radar-line-2 {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.radar-line-3 {
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0.5;
+}
+
+/* Optional: Add pulsing dots on radar */
+.radar::before,
+.radar::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #00ff41;
+  box-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+  animation: radarPulse 2s ease-in-out infinite;
+}
+
+.radar::before {
+  width: 3px;
+  height: 3px;
+  top: 20%;
+  left: 70%;
+  animation-delay: 0s;
+}
+
+.radar::after {
+  width: 2px;
+  height: 2px;
+  top: 60%;
+  left: 25%;
+  animation-delay: 1s;
+}
+
+@keyframes radarPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.5);
+  }
+}
+
+#statusText {
+  color: #00ff88;
+  font-weight: 500;
+}
+
+section {
+  padding: 20px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #0a0a0a;
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+h2 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.add-email-section form {
+  display: flex;
+  gap: 10px;
+}
+
+#emailInput {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #0f0f0f;
+  color: #00ff88;
+  transition: all 0.3s;
+}
+
+#emailInput:focus {
+  outline: none;
+  border-color: #00ff41;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+  background: #151515;
+}
+
+#emailInput::placeholder {
+  color: #333;
+}
+
+#addEmailBtn {
+  padding: 10px 20px;
+  background: #0a0a0a;
+  color: #00ff41;
+  border: 2px solid #00ff41;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+#addEmailBtn:hover {
+  background: #00ff41;
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+  transform: translateY(-2px);
+}
+
+#addEmailBtn:active {
+  transform: translateY(0);
+}
+
+.emails-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.email-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #0f0f0f;
+  border-radius: 6px;
+  border-left: 3px solid #00ff41;
+  border: 1px solid #1a1a1a;
+  box-shadow: 0 0 5px rgba(0, 255, 65, 0.1);
+  transition: all 0.3s;
+}
+
+.email-item:hover {
+  border-color: #00ff41;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+  background: #151515;
+}
+
+.email-item .email-info {
+  flex: 1;
+}
+
+.email-item .email-address {
+  font-weight: 500;
+  color: #00ff88;
+  text-shadow: 0 0 5px rgba(0, 255, 136, 0.4);
+}
+
+.email-item .breach-count {
+  font-size: 12px;
+  color: #00ff41;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.email-item .remove-btn {
+  background: #1a0a0a;
+  color: #ff0040;
+  border: 1px solid #ff0040;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.email-item .remove-btn:hover {
+  background: #ff0040;
+  color: #000;
+  box-shadow: 0 0 10px rgba(255, 0, 64, 0.6);
+}
+
+.empty-state {
+  text-align: center;
+  color: #333;
+  padding: 20px;
+  font-style: italic;
+}
+
+.breaches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breach-item {
+  padding: 12px;
+  background: #1a0a0a;
+  border-radius: 6px;
+  border-left: 3px solid #ff0040;
+  border: 1px solid #ff0040;
+  box-shadow: 0 0 10px rgba(255, 0, 64, 0.3);
+  animation: breachGlow 3s infinite;
+}
+
+@keyframes breachGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 0, 64, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 0, 64, 0.6);
+  }
+}
+
+.breach-item .breach-domain {
+  font-weight: 600;
+  color: #ff0040;
+  margin-bottom: 5px;
+  text-shadow: 0 0 10px rgba(255, 0, 64, 0.8);
+}
+
+.breach-item .breach-date {
+  font-size: 12px;
+  color: #ff4488;
+  opacity: 0.9;
+}
+
+footer {
+  margin-top: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  background: #0a0a0a;
+  border-top: 1px solid #1a1a1a;
+}
+
+footer a {
+  color: #00ff41;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.6);
+}
+
+footer a:hover {
+  color: #00ff88;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+  text-decoration: underline;
+}
